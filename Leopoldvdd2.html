@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Cours Particuliers Maths & Physique Bruxelles | Léopold van den Driessche</title>
+    <meta name="description" content="Professeur particulier expert en Maths et Physique à Bruxelles. Cours pour universitaires et secondaire supérieur.">
+    
+    <!-- Police Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Icônes FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0F2545',
+                            blue: '#1E3A8A',
+                            orange: '#F59E0B',
+                            orangeHover: '#D97706',
+                            light: '#F8FAFC'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+        body::-webkit-scrollbar { width: 6px; }
+        body::-webkit-scrollbar-thumb { background-color: #cbd5e1; border-radius: 3px; }
+        
+        .glass-card {
+            background: white;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s;
+        }
+        .glass-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        .blue-card {
+            background: linear-gradient(135deg, #0F2545 0%, #1E3A8A 100%);
+            color: white;
+        }
+        /* Utilitaires pour la navigation */
+        .hidden-section { display: none; }
+        .active-section { display: block; animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        /* Classe SEO : visible pour Google, invisible à l'écran */
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 flex flex-col shadow-sm">
+        <div class="h-16 flex items-center w-full relative z-50 bg-white">
+            <div class="max-w-6xl mx-auto px-4 w-full flex justify-between items-center">
+                <!-- Logo -->
+                <a href="#" onclick="showHome()" class="font-bold text-xl text-brand-dark tracking-tight hover:text-brand-blue transition">
+                    Léopold van den Driessche
+                </a>
+                
+                <!-- Menu Bureau -->
+                <div class="hidden md:flex space-x-8 text-sm font-medium text-slate-600">
+                    <button onclick="showAbout()" class="hover:text-brand-blue transition focus:outline-none">À propos</button>
+                    <button onclick="goToSection('services')" class="hover:text-brand-blue transition focus:outline-none">Services</button>
+                    <button onclick="goToSection('temoignages')" class="hover:text-brand-blue transition focus:outline-none">Témoignages</button>
+                    <button onclick="goToSection('contact')" class="bg-brand-dark text-white px-4 py-2 rounded-lg hover:bg-slate-800 transition shadow-md">
+                        Contact
+                    </button>
+                </div>
+                
+                <!-- Bouton Menu Mobile -->
+                <div class="md:hidden text-slate-800 text-xl cursor-pointer p-2" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars" id="menu-icon"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-16 left-0 w-full bg-white border-b border-slate-200 shadow-xl py-4 px-4 flex flex-col space-y-4 z-40">
+            <button onclick="showAbout()" class="text-left py-3 px-2 font-medium text-slate-700 hover:bg-slate-50 hover:text-brand-blue rounded-lg transition border-b border-slate-100">À propos</button>
+            <button onclick="goToSection('services')" class="text-left py-3 px-2 font-medium text-slate-700 hover:bg-slate-50 hover:text-brand-blue rounded-lg transition border-b border-slate-100">Services</button>
+            <button onclick="goToSection('temoignages')" class="text-left py-3 px-2 font-medium text-slate-700 hover:bg-slate-50 hover:text-brand-blue rounded-lg transition border-b border-slate-100">Témoignages</button>
+            <button onclick="goToSection('contact')" class="text-center w-full bg-brand-dark text-white px-4 py-3 rounded-lg hover:bg-slate-800 transition shadow-md font-bold mt-2">
+                Contact
+            </button>
+        </div>
+    </nav>
+
+    <!-- ========================================= -->
+    <!-- VUE ACCUEIL -->
+    <!-- ========================================= -->
+    <main id="home-view" class="active-section flex-grow">
+        
+        <!-- Hero Section -->
+        <!-- OPTIMISATION ESPACE : pt-12 au lieu de pt-16 -->
+        <header class="relative bg-white overflow-hidden">
+            <div class="max-w-6xl mx-auto px-4 pt-12 pb-16 sm:pt-20 sm:pb-24 flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 text-left z-10 mb-8 md:mb-0">
+                    <div class="inline-flex items-center px-3 py-1 rounded-full border border-orange-200 bg-orange-50 text-brand-orange text-xs font-semibold mb-4">
+                        <i class="fas fa-graduation-cap mr-2"></i> Professeur Particulier à Bruxelles
+                    </div>
+                    
+                    <!-- BALISE H1 -->
+                    <h1 class="text-4xl md:text-6xl font-extrabold text-brand-dark leading-tight mb-4">
+                        Cours Particuliers <br>
+                        <span class="text-brand-orange">Maths & Physique</span>
+                    </h1>
+                    
+                    <p class="text-lg text-slate-600 mb-6 leading-relaxed max-w-lg">
+                        Réussissez vos études avec un soutien spécialisé pour étudiants universitaires et fin de secondaire. Une méthode éprouvée pour comprendre, maîtriser et réussir.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button onclick="goToSection('contact')" class="px-8 py-4 bg-brand-orange text-white font-bold rounded-lg shadow-lg hover:bg-brand-orangeHover transition text-center">
+                            Réserver une séance
+                        </button>
+                        <button onclick="goToSection('services')" class="px-8 py-4 bg-white text-slate-700 font-bold border border-slate-300 rounded-lg hover:bg-slate-50 transition text-center">
+                            En savoir plus
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2 relative h-64 md:h-96 rounded-2xl overflow-hidden shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80" 
+                         alt="Étudiant travaillant ses cours de maths" 
+                         class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-brand-blue/10"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Section -->
+        <!-- OPTIMISATION ESPACE : mb-12 au lieu de mb-20 -->
+        <section class="max-w-6xl mx-auto px-4 -mt-10 md:-mt-16 relative z-20 mb-12">
+            <!-- BALISE H2 SEO -->
+            <h2 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-4 md:hidden">En chiffres</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white p-6 rounded-xl shadow-soft border border-slate-100">
+                    <div class="text-3xl font-bold text-brand-dark mb-1 flex items-center"><i class="fas fa-chart-line text-brand-orange text-xl mr-3"></i> 95%</div>
+                    <div class="text-slate-500 font-medium">Taux de réussite</div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-soft border border-slate-100">
+                    <div class="text-3xl font-bold text-brand-dark mb-1 flex items-center"><i class="fas fa-calendar-check text-brand-orange text-xl mr-3"></i> 10+</div>
+                    <div class="text-slate-500 font-medium">Années d'expérience</div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-soft border border-slate-100">
+                    <div class="text-3xl font-bold text-brand-dark mb-1 flex items-center"><i class="fas fa-user-graduate text-brand-orange text-xl mr-3"></i> 100+</div>
+                    <div class="text-slate-500 font-medium">Étudiants accompagnés</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <!-- OPTIMISATION ESPACE : py-10 au lieu de py-16 -->
+        <section class="py-10 bg-white" id="services">
+            <div class="max-w-6xl mx-auto px-4">
+                <!-- mb-8 au lieu de mb-12 -->
+                <div class="text-center mb-8">
+                    <!-- BALISE H2 -->
+                    <h2 class="text-3xl font-bold text-brand-dark">Services et Niveaux</h2>
+                    <p class="mt-2 text-slate-600 max-w-2xl mx-auto">
+                        Que vous soyez étudiant universitaire ou en fin de secondaire, je propose un accompagnement sur-mesure.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Carte Université -->
+                    <article class="glass-card p-8 flex flex-col h-full">
+                        <div class="flex items-center mb-6">
+                            <div class="p-3 bg-slate-100 rounded-lg mr-4 text-brand-dark text-2xl"><i class="fas fa-university"></i></div>
+                            <span class="bg-slate-100 text-slate-700 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide">Niveau Supérieur</span>
+                        </div>
+                        <!-- BALISE H3 -->
+                        <h3 class="text-2xl font-bold text-brand-dark mb-4">Étudiants Universitaires</h3>
+                        <p class="text-slate-600 mb-6">Soutien ciblé pour les cursus universitaires exigeants : Polytech, Solvay, Sciences, Médecine...</p>
+                        
+                        <div class="mb-6">
+                            <h4 class="text-sm font-bold text-brand-orange mb-3 flex items-center"><i class="fas fa-check-circle mr-2"></i> Matières Couvertes</h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 border border-slate-200 rounded-full text-xs text-slate-600">Analyse</span>
+                                <span class="px-3 py-1 border border-slate-200 rounded-full text-xs text-slate-600">Algèbre Linéaire</span>
+                                <span class="px-3 py-1 border border-slate-200 rounded-full text-xs text-slate-600">Mécanique</span>
+                                <span class="px-3 py-1 border border-slate-200 rounded-full text-xs text-slate-600">Électromagnétisme</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-auto pt-6 border-t border-slate-100">
+                            <button onclick="goToSection('contact')" class="w-full bg-brand-dark text-white py-3 rounded-lg font-medium hover:bg-slate-800 transition">Discuter de vos besoins</button>
+                        </div>
+                    </article>
+
+                    <!-- Carte Secondaire -->
+                    <article class="glass-card p-8 flex flex-col h-full">
+                        <div class="flex items-center mb-6">
+                            <div class="p-3 bg-orange-50 rounded-lg mr-4 text-brand-orange text-2xl"><i class="fas fa-school"></i></div>
+                            <span class="bg-slate-100 text-slate-700 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide">Fin de Secondaire</span>
+                        </div>
+                        <!-- BALISE H3 -->
+                        <h3 class="text-2xl font-bold text-brand-dark mb-4">5e & 6e Secondaire</h3>
+                        <p class="text-slate-600 mb-6">Préparation rigoureuse pour les examens finaux et les examens d'entrée universitaires.</p>
+                        
+                        <div class="mb-6">
+                            <h4 class="text-sm font-bold text-brand-orange mb-3 flex items-center"><i class="fas fa-check-circle mr-2"></i> Objectifs</h4>
+                            <ul class="space-y-2 text-sm text-slate-600">
+                                <li class="flex items-start"><span class="text-orange-400 mr-2">•</span> Rattrapage et consolidation des bases</li>
+                                <li class="flex items-start"><span class="text-orange-400 mr-2">•</span> Préparation examen d'entrée Ingénieur Civil</li>
+                                <li class="flex items-start"><span class="text-orange-400 mr-2">•</span> Préparation examen Médecine/Dentisterie</li>
+                            </ul>
+                        </div>
+
+                        <div class="mt-auto pt-6 border-t border-slate-100">
+                            <button onclick="goToSection('contact')" class="w-full bg-brand-orange text-white py-3 rounded-lg font-medium hover:bg-brand-orangeHover transition">Réserver un premier cours</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <!-- OPTIMISATION ESPACE : pt-8 seulement, et pb-2 pour coller -->
+        <section class="pt-8 pb-2 bg-slate-50" id="temoignages">
+            <div class="max-w-6xl mx-auto px-4 pb-8">
+                <!-- BALISE H2 -->
+                <h2 class="text-3xl font-bold text-brand-dark text-center mb-4">Témoignages</h2>
+                <p class="text-center text-slate-600 mb-8">La satisfaction de mes étudiants est ma plus grande fierté.</p>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <article class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <div class="text-brand-orange mb-4 text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <blockquote class="text-slate-600 italic mb-6 text-sm">"Grâce à Léopold, j'ai enfin compris l'analyse. Sa méthode est claire et patiente."</blockquote>
+                        <!-- BALISE H3 -->
+                        <div><h3 class="font-bold text-brand-dark text-base inline">Sophie L.</h3> <span class="text-xs text-slate-500 block">BA2 Polytech ULB</span></div>
+                    </article>
+                    <article class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <div class="text-brand-orange mb-4 text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <blockquote class="text-slate-600 italic mb-6 text-sm">"Mon fils a réussi son examen d'entrée grâce à l'accompagnement de Léopold. Un vrai professionnel."</blockquote>
+                        <!-- BALISE H3 -->
+                        <div><h3 class="font-bold text-brand-dark text-base inline">Marie V.</h3> <span class="text-xs text-slate-500 block">Maman d'Antoine</span></div>
+                    </article>
+                    <article class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <div class="text-brand-orange mb-4 text-sm"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <blockquote class="text-slate-600 italic mb-6 text-sm">"Préparation au blocus ultra efficace. Léopold cible exactement ce qu'il faut réviser."</blockquote>
+                        <!-- BALISE H3 -->
+                        <div><h3 class="font-bold text-brand-dark text-base inline">Nicolas P.</h3> <span class="text-xs text-slate-500 block">BA3 Polytech UCLouvain</span></div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================= -->
+    <!-- VUE À PROPOS -->
+    <!-- ========================================= -->
+    <div id="about-view" class="hidden-section flex-grow bg-white">
+        <!-- OPTIMISATION ESPACE : padding vertical très réduit -->
+        <div class="max-w-6xl mx-auto px-4 py-8 md:pt-12 md:pb-0">
+            <div class="flex flex-col md:flex-row items-start gap-12">
+                
+                <!-- Colonne Image -->
+                <div class="w-full md:w-1/3">
+                    <div class="relative rounded-2xl overflow-hidden shadow-2xl border-4 border-white aspect-[3/4]">
+                        <!-- Photo de Léopold -->
+                        <img src="https://encyclopedievlaamsebeweging.be/sites/default/files/VandenDriesschePol_devb.jpg" 
+                             alt="Léopold van den Driessche" 
+                             class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-brand-blue/5"></div>
+                    </div>
+                    <div class="mt-6 bg-slate-50 p-4 rounded-xl border border-slate-200 text-center">
+                        <div class="font-bold text-brand-dark">Expérience</div>
+                        <div class="text-sm text-slate-600">Plus de 10 ans d'enseignement</div>
+                    </div>
+                </div>
+
+                <!-- Colonne Texte -->
+                <article class="w-full md:w-2/3">
+                    <!-- BALISE H2 -->
+                    <h2 class="text-3xl md:text-5xl font-extrabold text-brand-dark mb-6">
+                        À propos de <br>
+                        <span class="text-brand-orange">Léopold van den Driessche</span>
+                    </h2>
+                    
+                    <div class="prose prose-lg text-slate-600 space-y-4">
+                        <p class="text-xl font-medium text-brand-blue">
+                            Passionné par les sciences exactes et la transmission du savoir, je suis professeur particulier spécialisé en Mathématiques et Physique.
+                        </p>
+                        <p>
+                            Mon parcours académique et professionnel m'a permis de développer une expertise pointue dans l'enseignement supérieur. Je connais parfaitement les exigences des universités belges (ULB, UCLouvain, Solvay, Polytech) et les défis que rencontrent les étudiants face à des matières abstraites.
+                        </p>
+
+                        <!-- BALISE H3 -->
+                        <h3 class="text-xl font-bold text-brand-dark pt-4">Ma philosophie pédagogique</h3>
+                        <p>
+                            Je ne crois pas au "par cœur". Pour moi, réussir en mathématiques ou en physique, c'est avant tout <strong>comprendre</strong>. Mon approche repose sur :
+                        </p>
+                        <ul class="list-none space-y-2 pl-4 border-l-4 border-brand-orange">
+                            <li><strong>La démystification :</strong> Rendre simples des concepts complexes.</li>
+                            <li><strong>La méthode :</strong> Apprendre à raisonner et structurer sa pensée.</li>
+                            <li><strong>La bienveillance :</strong> Restaurer la confiance en soi, indispensable à la réussite.</li>
+                        </ul>
+
+                        <!-- BALISE H3 -->
+                        <h3 class="text-xl font-bold text-brand-dark pt-4">Pourquoi faire appel à moi ?</h3>
+                        <p>
+                            Au-delà des cours, j'offre un véritable coaching. J'aide mes étudiants à organiser leur blocus, à gérer leur stress et à aborder leurs examens avec sérénité. Que ce soit pour préparer l'examen d'entrée en médecine/ingénieur ou pour valider une année universitaire, je m'investis pleinement dans votre réussite.
+                        </p>
+                    </div>
+
+                    <!-- Bouton en bas -->
+                    <div class="mt-8 mb-4">
+                        <button onclick="goToSection('contact')" class="px-8 py-4 bg-brand-dark text-white font-bold rounded-lg shadow-lg hover:bg-slate-800 transition">
+                            Prendre contact avec moi
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================= -->
+    <!-- SECTION CONTACT -->
+    <!-- ========================================= -->
+    <section class="pt-2 pb-12 bg-slate-50" id="contact">
+        <!-- Ligne de séparation supprimée -->
+        
+        <!-- OPTIMISATION ESPACE : pt-4 seulement -->
+        <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-8 pt-4">
+            
+            <!-- Formulaire Fillout -->
+            <div>
+                <!-- BALISE H2 -->
+                <h2 class="text-3xl font-bold text-brand-dark mb-4">Contactez-moi</h2>
+                <p class="text-slate-600 mb-6">Une question ou une demande de cours ? Remplissez ce formulaire. Je réponds généralement sous 24h.</p>
+                
+                <!-- INTÉGRATION FILLOUT -->
+                <div style="width:100%;height:500px;" data-fillout-id="vweMtup5B7us" data-fillout-embed-type="standard" data-fillout-inherit-parameters data-fillout-dynamic-resize></div>
+                <script src="https://server.fillout.com/embed/v1/"></script>
+            </div>
+
+            <!-- Info -->
+            <div class="flex flex-col gap-4 justify-center">
+                <!-- Bloc Email -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 flex items-center">
+                    <div class="w-10 h-10 bg-slate-50 rounded-lg flex items-center justify-center text-brand-dark mr-4"><i class="fas fa-envelope"></i></div>
+                    <div>
+                        <div class="text-sm font-bold text-slate-800">Email</div>
+                        <div class="text-slate-500">gkom@duck.com</div>
+                    </div>
+                </div>
+                
+                <!-- NOUVEAU BLOC TÉLÉPHONE -->
+                <div class="bg-white p-6 rounded-xl border border-slate-200 flex items-center">
+                    <div class="w-10 h-10 bg-slate-50 rounded-lg flex items-center justify-center text-brand-orange mr-4"><i class="fas fa-phone"></i></div>
+                    <div>
+                        <div class="text-sm font-bold text-slate-800">Téléphone</div>
+                        <div class="text-slate-500">+32 470 00 00 00</div>
+                    </div>
+                </div>
+
+                <!-- Bloc Zone d'intervention -->
+                <div class="blue-card p-8 rounded-xl mt-2">
+                    <!-- BALISE H3 -->
+                    <h3 class="text-xl font-bold mb-3">Zone d'intervention</h3>
+                    <p class="text-blue-100 text-sm mb-4">Je me déplace principalement à Bruxelles et dans sa périphérie proche.</p>
+                    <p class="text-blue-100 text-sm">Les cours peuvent également se dérouler en ligne via visioconférence (Zoom/Teams) avec tablette graphique pour une expérience fluide.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-white py-12 border-t border-slate-800 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 text-center md:text-left">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div class="md:col-span-2">
+                    <h4 class="text-xl font-bold mb-4">Léopold van den Driessche</h4>
+                    <p class="text-slate-400 text-sm max-w-xs mx-auto md:mx-0">Professeur particulier expert en Mathématiques et Physique à Bruxelles.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4 text-sm uppercase tracking-wider text-slate-400">Navigation</h4>
+                    <ul class="space-y-2 text-sm text-slate-300">
+                        <li><button onclick="showHome()" class="hover:text-brand-orange transition">Accueil</button></li>
+                        <li><button onclick="showAbout()" class="hover:text-brand-orange transition">À propos</button></li>
+                        <li><button onclick="goToSection('contact')" class="hover:text-brand-orange transition">Contact</button></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 pt-8 text-center text-slate-500 text-sm">
+                © 2025 Léopold v.d.D. - Tous droits réservés
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts pour la navigation "Single Page" -->
+    <script>
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                menu.classList.add('flex');
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                menu.classList.add('hidden');
+                menu.classList.remove('flex');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        }
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            menu.classList.add('hidden');
+            menu.classList.remove('flex');
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+        }
+        function showHome() {
+            document.getElementById('home-view').style.display = 'block';
+            document.getElementById('about-view').style.display = 'none';
+            closeMobileMenu();
+            window.scrollTo(0, 0);
+        }
+        function showAbout() {
+            document.getElementById('home-view').style.display = 'none';
+            document.getElementById('about-view').style.display = 'block';
+            document.getElementById('about-view').classList.add('active-section');
+            closeMobileMenu();
+            window.scrollTo(0, 0);
+        }
+        function goToSection(sectionId) {
+            document.getElementById('home-view').style.display = 'block';
+            document.getElementById('about-view').style.display = 'none';
+            closeMobileMenu();
+            setTimeout(() => {
+                const element = document.getElementById(sectionId);
+                if (element) {
+                    element.scrollIntoView({ behavior: 'smooth' });
+                }
+            }, 50);
+        }
+    </script>
+</body>
+</html>
